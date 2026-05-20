@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Debounce Search</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="tag">⚡ Concept: Debounce</div>
+    <h1>Search <span>Without</span><br>Spam Calls</h1>
+    <p>Type freely — the API only fires when you <em>stop</em> typing. That's debouncing.</p>
+  </header>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <!-- SEARCH INPUT -->
+    <div class="search-wrap">
+      <!-- magnifier icon (inline SVG so no extra dependency) -->
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="search" placeholder="Search books… (try 'react', 'css', 'node')" autocomplete="off"/>
+      <div class="loader" id="loader"></div>
+    </div>
+
+    <!-- DELAY SLIDER -->
+    <div class="slider-wrap">
+      <div class="slider-top">
+        <label for="delay-slider">Debounce delay</label>
+        <span class="val" id="delay-display">400ms</span>
+      </div>
+      <input type="range" id="delay-slider" min="100" max="1000" step="100" value="400"/>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num" id="key-count">0</div>
+        <div class="lbl">Keystrokes</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="api-count">0</div>
+        <div class="lbl">API Calls</div>
+      </div>
+      <div class="stat-box">
+        <div class="num green" id="saved-count">0</div>
+        <div class="lbl">Calls Saved</div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-label">Results</div>
+    <div id="results">
+      <p class="empty-msg">Start typing to see results…</p>
+    </div>
+
+    <!-- CALL LOG -->
+    <div class="log-wrap">
+      <div class="results-label">Live log</div>
+      <div class="log-box" id="log-box">
+        <span class="log-line idle">Waiting for input…</span>
+      </div>
+    </div>
+
+  </div>
+
+<script src="./script.js"></script>
+</body>
+</html>
